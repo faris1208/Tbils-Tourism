@@ -29,6 +29,8 @@ export const resolveLine = (storedLine, randomValue = Math.random()) => (
     : randomValue < 0.5 ? "line-1" : "line-2"
 );
 
+export const shouldShowMobileBar = (hasPassedHero, isFinalVisible) => hasPassedHero && !isFinalVisible;
+
 export const messageFor = ({ code, room, now, soldOut = campaign.soldOut }) => {
   if (soldOut) {
     return `Please add me to the waiting list for the Singapore Easter package. Ref: ${code}`;

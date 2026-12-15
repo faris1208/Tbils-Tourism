@@ -3,6 +3,7 @@ import test from "node:test";
 import {
   priceFor,
   resolveLine,
+  shouldShowMobileBar,
   whatsappUrl,
 } from "../src/lib/singapore-campaign.mjs";
 
@@ -50,4 +51,10 @@ test("uses the waiting-list message when the sold-out switch is active", () => {
 
   assert.match(href, /Please%20add%20me%20to%20the%20waiting%20list/);
   assert.match(href, /Ref%3A%20SG-HERO/);
+});
+
+test("shows the mobile CTA only after the hero and before the final call", () => {
+  assert.equal(shouldShowMobileBar(false, false), false);
+  assert.equal(shouldShowMobileBar(true, false), true);
+  assert.equal(shouldShowMobileBar(true, true), false);
 });
