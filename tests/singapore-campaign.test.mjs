@@ -26,9 +26,9 @@ test("keeps a valid stored WhatsApp line and otherwise falls back deterministica
   assert.equal(resolveLine(null, 0.9), "line-2");
 });
 
-test("builds a room-specific WhatsApp message with the active price", () => {
+test("routes Singapore booking to the WhatsApp number printed on the campaign card", () => {
   const href = whatsappUrl({
-    line: "line-2",
+    line: "line-1",
     code: "SG-DBL",
     room: "double",
     now: afterDeadline,
@@ -37,7 +37,7 @@ test("builds a room-specific WhatsApp message with the active price", () => {
 
   assert.equal(
     href,
-    "https://wa.me/2347033405330?text=Hello%20TBIL%2C%20I%20want%20to%20book%20the%20Singapore%20Easter%20package%20(26-31%20March%202027)%2C%20Double%20Occupancy%20at%20%E2%82%A63%2C200%2C000.%20What%20are%20the%20next%20steps%3F%20Ref%3A%20SG-DBL",
+    "https://wa.me/2348132656354?text=Hello%20TBIL%2C%20I%20want%20to%20book%20the%20Singapore%20Easter%20package%20(26-31%20March%202027)%2C%20Double%20Occupancy%20at%20%E2%82%A63%2C200%2C000.%20What%20are%20the%20next%20steps%3F%20Ref%3A%20SG-DBL",
   );
 });
 

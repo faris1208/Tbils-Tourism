@@ -2,7 +2,7 @@ export const campaign = {
   deadline: "2027-01-31T23:59:00+01:00",
   soldOut: false,
   lines: {
-    "line-1": { number: "2347068901407", display: "+234 706 890 1407" },
+    "line-1": { number: "2348132656354", display: "+234 813 265 6354" },
     "line-2": { number: "2347033405330", display: "+234 703 340 5330" },
   },
   prices: {
