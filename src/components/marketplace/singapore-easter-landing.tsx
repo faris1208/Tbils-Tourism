@@ -48,32 +48,36 @@ export function SingaporeEasterLanding({ serverNow }: { serverNow: string }) {
       </a>
     </section>
     <section className="singapore-campaign__offer" aria-labelledby="singapore-offer-title">
-      <div className="singapore-campaign__offer-copy">
-        <p className="singapore-campaign__eyebrow">Lagos departure · 26–31 March 2027</p>
-        <h1 id="singapore-offer-title">Easter in <em>Singapore.</em></h1>
-        <p>Six days of city lights, iconic sights and easy travel planning — arranged by TBIL from your visa application to your return flight.</p>
-      </div>
-      <div className="singapore-campaign__price-card">
-        <p>{earlyBird ? "Early bird from" : "Package price from"}</p>
-        <strong>₦{doublePrice.toLocaleString("en-NG")}</strong>
-        <span>double occupancy</span>
-        {earlyBird && <div><b>₦{campaign.prices.double.normal.toLocaleString("en-NG")}</b> normal price</div>}
-        <small>{earlyBird ? "Early bird ends 31 January 2027" : "Travel dates: 26–31 March 2027"}</small>
-        <a href={doubleBookingUrl} className="singapore-campaign__price-cta">Book double occupancy</a>
-        <a href={singleBookingUrl} className="singapore-campaign__secondary-link">Prefer a single room? From ₦{singlePrice.toLocaleString("en-NG")}</a>
+      <div className="singapore-campaign__offer-inner">
+        <div className="singapore-campaign__offer-copy">
+          <p className="singapore-campaign__eyebrow">Lagos departure · 26–31 March 2027</p>
+          <h1 id="singapore-offer-title">Easter in <em>Singapore.</em></h1>
+          <p>Six days of city lights, iconic sights and easy travel planning — arranged by TBIL from your visa application to your return flight.</p>
+        </div>
+        <div className="singapore-campaign__price-card">
+          <p>{earlyBird ? "Early bird from" : "Package price from"}</p>
+          <strong>₦{doublePrice.toLocaleString("en-NG")}</strong>
+          <span>double occupancy</span>
+          {earlyBird && <div><b>₦{campaign.prices.double.normal.toLocaleString("en-NG")}</b> normal price</div>}
+          <small>{earlyBird ? "Early bird ends 31 January 2027" : "Travel dates: 26–31 March 2027"}</small>
+          <a href={doubleBookingUrl} className="singapore-campaign__price-cta">Book double occupancy</a>
+          <a href={singleBookingUrl} className="singapore-campaign__secondary-link">Prefer a single room? From ₦{singlePrice.toLocaleString("en-NG")}</a>
+        </div>
       </div>
     </section>
     <section className="singapore-campaign__details" aria-label="Singapore package details">
-      <article>
-        <p className="singapore-campaign__eyebrow">Your package includes</p>
-        <h2>Everything taken care of.</h2>
-        <ul>{inclusions.map((item) => <li key={item}>{item}</li>)}</ul>
-      </article>
-      <article>
-        <p className="singapore-campaign__eyebrow">A simple booking journey</p>
-        <h2>From message to boarding.</h2>
-        <ol>{bookingSteps.map(([step, detail]) => <li key={step}><span>{step}</span>{detail}</li>)}</ol>
-      </article>
+      <div className="singapore-campaign__details-inner">
+        <article>
+          <p className="singapore-campaign__eyebrow">Your package includes</p>
+          <h2>Everything taken care of.</h2>
+          <ul>{inclusions.map((item) => <li key={item}>{item}</li>)}</ul>
+        </article>
+        <article>
+          <p className="singapore-campaign__eyebrow">A simple booking journey</p>
+          <h2>From message to boarding.</h2>
+          <ol>{bookingSteps.map(([step, detail]) => <li key={step}><span>{step}</span>{detail}</li>)}</ol>
+        </article>
+      </div>
     </section>
     <section className="singapore-campaign__final">
       <p>Ready for an Easter to remember?</p>

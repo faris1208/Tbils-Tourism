@@ -1,7 +1,8 @@
 /* Responsive campaign artwork supplied for Singapore Easter 2027. */
 .singapore-campaign {
+  --singapore-campaign-gutter: clamp(0.75rem, 2vw, 1.75rem);
   min-height: 100svh;
-  padding: clamp(0.75rem, 2vw, 1.75rem);
+  padding: var(--singapore-campaign-gutter);
   background: radial-gradient(circle at 50% 0, #1478cc 0, transparent 35%), #061452;
 }
 
@@ -74,18 +75,23 @@
 
 .singapore-campaign__offer,
 .singapore-campaign__details {
-  width: min(100% - 3rem, 70rem);
-  margin: auto;
+  width: auto;
+  margin-inline: calc(var(--singapore-campaign-gutter) * -1);
 }
 
 .singapore-campaign__offer {
+  background: #f8f4eb;
+  color: #071b36;
+}
+
+.singapore-campaign__offer-inner {
+  width: min(100% - 3rem, 70rem);
+  margin: auto;
   display: grid;
   grid-template-columns: 1fr 0.9fr;
   gap: clamp(2.5rem, 7vw, 5rem);
   align-items: center;
   padding: clamp(4rem, 8vw, 6.5rem) 0;
-  background: #f8f4eb;
-  color: #071b36;
 }
 
 .singapore-campaign__eyebrow,
@@ -212,10 +218,15 @@
 }
 
 .singapore-campaign__details {
+  background: #f8f4eb;
+}
+
+.singapore-campaign__details-inner {
+  width: min(100% - 3rem, 70rem);
+  margin: auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1px;
-  margin-bottom: clamp(4rem, 8vw, 6rem);
   background: #d8cab8;
   border-block: 1px solid #d8cab8;
 }
@@ -264,7 +275,7 @@
 }
 
 .singapore-campaign__final {
-  margin: 0 calc(clamp(0.75rem, 2vw, 1.75rem) * -1) calc(clamp(0.75rem, 2vw, 1.75rem) * -1);
+  margin: 0 calc(var(--singapore-campaign-gutter) * -1) calc(var(--singapore-campaign-gutter) * -1);
   padding: clamp(4rem, 8vw, 6.5rem) 1.5rem;
   background: #174f37;
   color: #fff;
@@ -294,6 +305,7 @@
 
 @media (max-width: 767px) {
   .singapore-campaign {
+    --singapore-campaign-gutter: 0px;
     padding: 0;
     background: #061452;
   }
@@ -320,18 +332,18 @@
     text-align: center;
   }
 
-  .singapore-campaign__offer,
-  .singapore-campaign__details {
+  .singapore-campaign__offer-inner,
+  .singapore-campaign__details-inner {
     width: min(100% - 2rem, 70rem);
   }
 
-  .singapore-campaign__offer,
-  .singapore-campaign__details {
+  .singapore-campaign__offer-inner,
+  .singapore-campaign__details-inner {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
 
-  .singapore-campaign__offer {
+  .singapore-campaign__offer-inner {
     padding-block: 3.5rem;
   }
 
@@ -339,9 +351,8 @@
     box-shadow: 0.65rem 0.65rem 0 #e6d8c5;
   }
 
-  .singapore-campaign__details {
+  .singapore-campaign__details-inner {
     gap: 1px;
-    margin-bottom: 4rem;
   }
 
   .singapore-campaign__details article {

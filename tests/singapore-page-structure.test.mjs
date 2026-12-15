@@ -4,6 +4,7 @@ import { constants } from "node:fs";
 import test from "node:test";
 
 const componentPath = new URL("../src/components/marketplace/singapore-easter-landing.tsx", import.meta.url);
+const stylesheetPath = new URL("../src/app/singapore-campaign.css", import.meta.url);
 const assetPaths = [
   "public/singapore/singapore-easter-2027-travel-package-desktop.webp",
   "public/singapore/singapore-easter-2027-travel-package-tablet-landscape.webp",
@@ -41,4 +42,19 @@ test("renders Qatar-style Singapore offer, details and final booking sections", 
 
   assert.ok(component.indexOf("singapore-campaign__creative") < component.indexOf("singapore-campaign__offer"));
   assert.ok(!component.includes("singapore-mobile-bar"));
+});
+
+test("uses full-bleed Qatar-style panels with centred Singapore content", async () => {
+  const [component, stylesheet] = await Promise.all([
+    readFile(componentPath, "utf8"),
+    readFile(stylesheetPath, "utf8"),
+  ]);
+
+  for (const wrapper of ["singapore-campaign__offer-inner", "singapore-campaign__details-inner"]) {
+    assert.ok(component.includes(wrapper), `missing centred full-bleed wrapper: ${wrapper}`);
+    assert.ok(stylesheet.includes(`.${wrapper}`), `missing layout rules for: ${wrapper}`);
+  }
+
+  assert.ok(stylesheet.includes("--singapore-campaign-gutter"));
+  assert.ok(stylesheet.includes("margin-inline: calc(var(--singapore-campaign-gutter) * -1)"));
 });
