@@ -1,0 +1,102 @@
+/* Responsive campaign artwork supplied for Singapore Easter 2027. */
+.singapore-campaign {
+  min-height: 100svh;
+  padding: clamp(0.75rem, 2vw, 1.75rem);
+  background: radial-gradient(circle at 50% 0, #1478cc 0, transparent 35%), #061452;
+}
+
+.singapore-campaign__creative {
+  width: min(100%, 100rem);
+  margin: auto;
+  overflow: hidden;
+  background: #061452;
+  box-shadow: 0 1.25rem 3.5rem #02082480;
+}
+
+.singapore-campaign__creative picture,
+.singapore-campaign__creative img {
+  display: block;
+  width: 100%;
+}
+
+.singapore-campaign__creative img {
+  height: auto;
+}
+
+.singapore-campaign__booking {
+  width: min(100%, 100rem);
+  margin: 0 auto;
+  padding: clamp(0.8rem, 1.4vw, 1.25rem);
+  background: #061452;
+}
+
+.singapore-campaign__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(0.85rem, 1.5vw, 1.15rem) clamp(1rem, 2.4vw, 2rem);
+  border: 1px solid #ffce7b;
+  border-radius: 0.7rem;
+  background: linear-gradient(135deg, #ff8a00, #ec3d11);
+  box-shadow: inset 0 1px #ffffff80, 0 0.65rem 1.25rem #02082466;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.singapore-campaign__cta:hover {
+  filter: brightness(1.08);
+  transform: translateY(-2px);
+}
+
+.singapore-campaign__cta span {
+  font-size: clamp(0.76rem, 1.4vw, 1rem);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+}
+
+.singapore-campaign__cta small {
+  color: #fff7e8;
+  font-size: clamp(0.56rem, 1vw, 0.72rem);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-align: right;
+  text-transform: none;
+}
+
+.singapore-campaign__cta:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .singapore-campaign {
+    padding: 0;
+    background: #061452;
+  }
+
+  .singapore-campaign__creative {
+    box-shadow: none;
+  }
+
+  .singapore-campaign__booking {
+    padding: 0.75rem;
+    background: #061452;
+  }
+
+  .singapore-campaign__cta {
+    min-height: 3.75rem;
+    flex-direction: column;
+    gap: 0.25rem;
+    justify-content: center;
+    padding: 0.7rem 1rem;
+    text-align: center;
+  }
+
+  .singapore-campaign__cta small {
+    text-align: center;
+  }
+}
