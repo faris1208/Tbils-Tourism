@@ -15,7 +15,7 @@ test("publishes SEO-named responsive Singapore Easter campaign artwork", async (
   await Promise.all(assetPaths.map((path) => access(path, constants.R_OK)));
 });
 
-test("renders the responsive campaign creative with one WhatsApp booking action", async () => {
+test("renders Qatar-style Singapore offer, details and final booking sections", async () => {
   const component = await readFile(componentPath, "utf8");
 
   for (const assetPath of [
@@ -27,7 +27,18 @@ test("renders the responsive campaign creative with one WhatsApp booking action"
     assert.ok(component.includes(assetPath), `missing responsive creative source: ${assetPath}`);
   }
 
-  assert.ok(component.includes('code: "SG-CAMPAIGN"'));
-  assert.ok(!component.includes("singapore-header__nav"));
+  for (const section of ["singapore-campaign__offer", "singapore-campaign__details", "singapore-campaign__final"]) {
+    assert.ok(component.includes(section), `missing Qatar-style section: ${section}`);
+  }
+
+  for (const code of ["SG-CAMPAIGN", "SG-DOUBLE", "SG-SINGLE", "SG-FINAL"]) {
+    assert.ok(component.includes(`code: "${code}"`), `missing WhatsApp campaign code: ${code}`);
+  }
+
+  for (const inclusion of ["Visa", "4-star hotel", "Airport transfer", "Return flight", "Breakfast", "Half-day city tour", "Gardens by the Bay", "Universal Studios tour"]) {
+    assert.ok(component.includes(inclusion), `missing package inclusion: ${inclusion}`);
+  }
+
+  assert.ok(component.indexOf("singapore-campaign__creative") < component.indexOf("singapore-campaign__offer"));
   assert.ok(!component.includes("singapore-mobile-bar"));
 });

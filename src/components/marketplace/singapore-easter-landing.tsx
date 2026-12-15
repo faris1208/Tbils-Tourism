@@ -1,12 +1,36 @@
 import { campaign, whatsappUrl } from "@/lib/singapore-campaign.mjs";
 
+const inclusions = [
+  "Visa",
+  "4-star hotel",
+  "Airport transfer",
+  "Return flight",
+  "Breakfast",
+  "Half-day city tour",
+  "Gardens by the Bay",
+  "Universal Studios tour",
+];
+
+const bookingSteps = [
+  ["Step 1", "Send us a WhatsApp message"],
+  ["Step 2", "Confirm your room and traveller details"],
+  ["Step 3", "Receive your payment and document guide"],
+];
+
 export function SingaporeEasterLanding({ serverNow }: { serverNow: string }) {
+  const now = new Date(serverNow);
+  const earlyBird = now.getTime() <= new Date(campaign.deadline).getTime();
+  const doublePrice = campaign.prices.double[earlyBird ? "early" : "normal"];
+  const singlePrice = campaign.prices.single[earlyBird ? "early" : "normal"];
   const bookingUrl = whatsappUrl({
     line: "line-1",
     code: "SG-CAMPAIGN",
-    now: new Date(serverNow),
+    now,
     soldOut: campaign.soldOut,
   });
+  const doubleBookingUrl = whatsappUrl({ line: "line-1", code: "SG-DOUBLE", room: "double", now, soldOut: campaign.soldOut });
+  const singleBookingUrl = whatsappUrl({ line: "line-1", code: "SG-SINGLE", room: "single", now, soldOut: campaign.soldOut });
+  const finalBookingUrl = whatsappUrl({ line: "line-1", code: "SG-FINAL", now, soldOut: campaign.soldOut });
 
   return <main className="singapore-campaign" aria-label="Singapore Easter 2027 travel package">
     <section className="singapore-campaign__creative" aria-label="Singapore Easter 2027 campaign details">
@@ -22,6 +46,39 @@ export function SingaporeEasterLanding({ serverNow }: { serverNow: string }) {
         <span>Reserve your Singapore spot</span>
         <small>Chat with TBIL on WhatsApp · {campaign.lines["line-1"].display}</small>
       </a>
+    </section>
+    <section className="singapore-campaign__offer" aria-labelledby="singapore-offer-title">
+      <div className="singapore-campaign__offer-copy">
+        <p className="singapore-campaign__eyebrow">Lagos departure · 26–31 March 2027</p>
+        <h1 id="singapore-offer-title">Easter in <em>Singapore.</em></h1>
+        <p>Six days of city lights, iconic sights and easy travel planning — arranged by TBIL from your visa application to your return flight.</p>
+      </div>
+      <div className="singapore-campaign__price-card">
+        <p>{earlyBird ? "Early bird from" : "Package price from"}</p>
+        <strong>₦{doublePrice.toLocaleString("en-NG")}</strong>
+        <span>double occupancy</span>
+        {earlyBird && <div><b>₦{campaign.prices.double.normal.toLocaleString("en-NG")}</b> normal price</div>}
+        <small>{earlyBird ? "Early bird ends 31 January 2027" : "Travel dates: 26–31 March 2027"}</small>
+        <a href={doubleBookingUrl} className="singapore-campaign__price-cta">Book double occupancy</a>
+        <a href={singleBookingUrl} className="singapore-campaign__secondary-link">Prefer a single room? From ₦{singlePrice.toLocaleString("en-NG")}</a>
+      </div>
+    </section>
+    <section className="singapore-campaign__details" aria-label="Singapore package details">
+      <article>
+        <p className="singapore-campaign__eyebrow">Your package includes</p>
+        <h2>Everything taken care of.</h2>
+        <ul>{inclusions.map((item) => <li key={item}>{item}</li>)}</ul>
+      </article>
+      <article>
+        <p className="singapore-campaign__eyebrow">A simple booking journey</p>
+        <h2>From message to boarding.</h2>
+        <ol>{bookingSteps.map(([step, detail]) => <li key={step}><span>{step}</span>{detail}</li>)}</ol>
+      </article>
+    </section>
+    <section className="singapore-campaign__final">
+      <p>Ready for an Easter to remember?</p>
+      <h2>Your Singapore story starts here.</h2>
+      <a href={finalBookingUrl} className="singapore-campaign__final-cta">Reserve my Singapore spot</a>
     </section>
   </main>;
 }
