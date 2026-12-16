@@ -58,3 +58,11 @@ test("uses full-bleed Qatar-style panels with centred Singapore content", async 
   assert.ok(stylesheet.includes("--singapore-campaign-gutter"));
   assert.ok(stylesheet.includes("margin-inline: calc(var(--singapore-campaign-gutter) * -1)"));
 });
+
+test("keeps the desktop Singapore WhatsApp CTA compact and centred", async () => {
+  const stylesheet = await readFile(stylesheetPath, "utf8");
+
+  assert.ok(stylesheet.includes("@media (min-width: 768px)"));
+  assert.ok(stylesheet.includes("max-width: 36rem"));
+  assert.ok(stylesheet.includes("flex-direction: column"));
+});

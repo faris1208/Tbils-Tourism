@@ -73,6 +73,27 @@
   outline-offset: 4px;
 }
 
+@media (min-width: 768px) {
+  .singapore-campaign__booking {
+    padding-block: 1rem 1.5rem;
+  }
+
+  .singapore-campaign__cta {
+    width: min(100%, 36rem);
+    max-width: 36rem;
+    flex-direction: column;
+    gap: 0.3rem;
+    justify-content: center;
+    margin-inline: auto;
+    padding: 0.85rem 1.25rem;
+    text-align: center;
+  }
+
+  .singapore-campaign__cta small {
+    text-align: center;
+  }
+}
+
 .singapore-campaign__offer,
 .singapore-campaign__details {
   width: auto;
