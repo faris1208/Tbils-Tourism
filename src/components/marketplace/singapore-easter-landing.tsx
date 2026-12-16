@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import { campaign, whatsappUrl } from "@/lib/singapore-campaign.mjs";
 
 const inclusions = [
@@ -18,6 +21,7 @@ const bookingSteps = [
 ];
 
 export function SingaporeEasterLanding({ serverNow }: { serverNow: string }) {
+  const [secondsRemaining, setSecondsRemaining] = useState(60);
   const now = new Date(serverNow);
   const earlyBird = now.getTime() <= new Date(campaign.deadline).getTime();
   const doublePrice = campaign.prices.double[earlyBird ? "early" : "normal"];
@@ -31,6 +35,36 @@ export function SingaporeEasterLanding({ serverNow }: { serverNow: string }) {
   const doubleBookingUrl = whatsappUrl({ line: "line-1", code: "SG-DOUBLE", room: "double", now, soldOut: campaign.soldOut });
   const singleBookingUrl = whatsappUrl({ line: "line-1", code: "SG-SINGLE", room: "single", now, soldOut: campaign.soldOut });
   const finalBookingUrl = whatsappUrl({ line: "line-1", code: "SG-FINAL", now, soldOut: campaign.soldOut });
+
+  useEffect(() => {
+    const inactivityDelay = 60_000;
+    let redirectTimer: number | undefined;
+    let countdownTimer: number | undefined;
+
+    const redirectToWhatsApp = () => window.location.assign(bookingUrl);
+
+    const resetInactivityTimer = () => {
+      window.clearTimeout(redirectTimer);
+      window.clearInterval(countdownTimer);
+
+      const deadline = Date.now() + inactivityDelay;
+      setSecondsRemaining(60);
+      countdownTimer = window.setInterval(() => {
+        setSecondsRemaining(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+      }, 250);
+      redirectTimer = window.setTimeout(redirectToWhatsApp, inactivityDelay);
+    };
+
+    const activityEvents = ["pointerdown", "keydown", "touchstart"] as const;
+    resetInactivityTimer();
+    activityEvents.forEach((eventName) => window.addEventListener(eventName, resetInactivityTimer, { passive: true }));
+
+    return () => {
+      window.clearTimeout(redirectTimer);
+      window.clearInterval(countdownTimer);
+      activityEvents.forEach((eventName) => window.removeEventListener(eventName, resetInactivityTimer));
+    };
+  }, [bookingUrl]);
 
   return <main className="singapore-campaign" aria-label="Singapore Easter 2027 travel package">
     <section className="singapore-campaign__creative" aria-label="Singapore Easter 2027 campaign details">
@@ -47,6 +81,7 @@ export function SingaporeEasterLanding({ serverNow }: { serverNow: string }) {
         <small>Chat with TBIL on WhatsApp · {campaign.lines["line-1"].display}</small>
       </a>
     </section>
+    <p className="singapore-campaign__redirect-notice" role="status" aria-live="polite">Need help booking? We’ll open WhatsApp in <b>{secondsRemaining}</b>s.</p>
     <section className="singapore-campaign__offer" aria-labelledby="singapore-offer-title">
       <div className="singapore-campaign__offer-inner">
         <div className="singapore-campaign__offer-copy">

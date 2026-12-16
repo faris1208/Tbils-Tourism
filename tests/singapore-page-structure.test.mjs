@@ -66,3 +66,17 @@ test("keeps the desktop Singapore WhatsApp CTA compact and centred", async () =>
   assert.ok(stylesheet.includes("max-width: 36rem"));
   assert.ok(stylesheet.includes("flex-direction: column"));
 });
+
+test("redirects inactive Singapore visitors to WhatsApp after one minute", async () => {
+  const [component, stylesheet] = await Promise.all([
+    readFile(componentPath, "utf8"),
+    readFile(stylesheetPath, "utf8"),
+  ]);
+
+  assert.ok(component.startsWith('"use client"'));
+  assert.ok(component.includes("const inactivityDelay = 60_000"));
+  assert.ok(component.includes("setSecondsRemaining(60)"));
+  assert.ok(component.includes("window.location.assign(bookingUrl)"));
+  assert.ok(component.includes("singapore-campaign__redirect-notice"));
+  assert.ok(stylesheet.includes(".singapore-campaign__redirect-notice"));
+});

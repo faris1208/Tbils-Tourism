@@ -73,6 +73,28 @@
   outline-offset: 4px;
 }
 
+.singapore-campaign__redirect-notice {
+  position: fixed;
+  z-index: 20;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  max-width: 18rem;
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #ffffff80;
+  border-radius: 0.45rem;
+  background: #071b36e8;
+  box-shadow: 0 0.5rem 1.5rem #02082466;
+  color: #fff;
+  font: 600 0.7rem/1.45 Arial, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.singapore-campaign__redirect-notice b {
+  color: #ffbd87;
+  font-variant-numeric: tabular-nums;
+}
+
 @media (min-width: 768px) {
   .singapore-campaign__booking {
     padding-block: 1rem 1.5rem;
@@ -351,6 +373,13 @@
 
   .singapore-campaign__cta small {
     text-align: center;
+  }
+
+  .singapore-campaign__redirect-notice {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    max-width: calc(100% - 1.5rem);
+    font-size: 0.64rem;
   }
 
   .singapore-campaign__offer-inner,
