@@ -37,32 +37,19 @@ export function SingaporeEasterLanding({ serverNow }: { serverNow: string }) {
   const finalBookingUrl = whatsappUrl({ line: "line-1", code: "SG-FINAL", now, soldOut: campaign.soldOut });
 
   useEffect(() => {
-    const inactivityDelay = 60_000;
-    let redirectTimer: number | undefined;
-    let countdownTimer: number | undefined;
-
-    const redirectToWhatsApp = () => window.location.assign(bookingUrl);
-
-    const resetInactivityTimer = () => {
-      window.clearTimeout(redirectTimer);
-      window.clearInterval(countdownTimer);
-
-      const deadline = Date.now() + inactivityDelay;
-      setSecondsRemaining(60);
-      countdownTimer = window.setInterval(() => {
-        setSecondsRemaining(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
-      }, 250);
-      redirectTimer = window.setTimeout(redirectToWhatsApp, inactivityDelay);
-    };
-
-    const activityEvents = ["pointerdown", "keydown", "touchstart"] as const;
-    resetInactivityTimer();
-    activityEvents.forEach((eventName) => window.addEventListener(eventName, resetInactivityTimer, { passive: true }));
+    const redirectDelay = 60_000;
+    const deadline = Date.now() + redirectDelay;
+    const countdownTimer = window.setInterval(() => {
+      setSecondsRemaining(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+    }, 250);
+    const redirectTimer = window.setTimeout(() => {
+      setSecondsRemaining(0);
+      window.location.assign(bookingUrl);
+    }, redirectDelay);
 
     return () => {
       window.clearTimeout(redirectTimer);
       window.clearInterval(countdownTimer);
-      activityEvents.forEach((eventName) => window.removeEventListener(eventName, resetInactivityTimer));
     };
   }, [bookingUrl]);
 
