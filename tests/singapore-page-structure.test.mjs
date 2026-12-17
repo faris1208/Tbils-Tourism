@@ -67,6 +67,18 @@ test("keeps the desktop Singapore WhatsApp CTA compact and centred", async () =>
   assert.ok(stylesheet.includes("flex-direction: column"));
 });
 
+test("marks every visual Singapore booking button with a WhatsApp icon", async () => {
+  const [component, stylesheet] = await Promise.all([
+    readFile(componentPath, "utf8"),
+    readFile(stylesheetPath, "utf8"),
+  ]);
+
+  assert.ok(component.includes("function WhatsAppIcon()"));
+  assert.equal((component.match(/<WhatsAppIcon \/>/g) ?? []).length, 3);
+  assert.ok(component.includes('aria-hidden="true"'));
+  assert.ok(stylesheet.includes(".singapore-campaign__whatsapp-icon"));
+});
+
 test("redirects Singapore visitors to WhatsApp one minute after the page opens", async () => {
   const [component, stylesheet] = await Promise.all([
     readFile(componentPath, "utf8"),

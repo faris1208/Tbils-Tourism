@@ -53,10 +53,20 @@
   transform: translateY(-2px);
 }
 
-.singapore-campaign__cta span {
+.singapore-campaign__cta-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
   font-size: clamp(0.76rem, 1.4vw, 1rem);
   font-weight: 900;
   letter-spacing: 0.1em;
+}
+
+.singapore-campaign__whatsapp-icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
 }
 
 .singapore-campaign__cta small {
@@ -226,6 +236,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.55rem;
   min-height: 3.2rem;
   padding: 0.9rem 1.2rem;
   background: #f56618;
