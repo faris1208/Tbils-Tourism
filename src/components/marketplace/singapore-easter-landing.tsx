@@ -20,6 +20,12 @@ const bookingSteps = [
   ["Step 3", "Receive your payment and document guide"],
 ];
 
+function WhatsAppIcon() {
+  return <svg className="singapore-campaign__whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path fill="currentColor" d="M20.52 3.48A11.88 11.88 0 0 0 12.08 0C5.54 0 .23 5.3.23 11.84c0 2.09.55 4.13 1.59 5.92L.13 23.88l6.26-1.64a11.8 11.8 0 0 0 5.68 1.45h.01c6.53 0 11.84-5.3 11.84-11.84 0-3.16-1.23-6.12-3.4-8.37ZM12.08 21.7a9.85 9.85 0 0 1-5.03-1.38l-.36-.21-3.72.98.99-3.63-.24-.37a9.84 9.84 0 1 1 8.36 4.61Zm5.4-7.37c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.46a9.08 9.08 0 0 1-1.66-2.06c-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.08-.12-.27-.2-.57-.35Z" />
+  </svg>;
+}
+
 export function SingaporeEasterLanding({ serverNow }: { serverNow: string }) {
   const [secondsRemaining, setSecondsRemaining] = useState(60);
   const now = new Date(serverNow);
@@ -37,32 +43,19 @@ export function SingaporeEasterLanding({ serverNow }: { serverNow: string }) {
   const finalBookingUrl = whatsappUrl({ line: "line-1", code: "SG-FINAL", now, soldOut: campaign.soldOut });
 
   useEffect(() => {
-    const inactivityDelay = 60_000;
-    let redirectTimer: number | undefined;
-    let countdownTimer: number | undefined;
-
-    const redirectToWhatsApp = () => window.location.assign(bookingUrl);
-
-    const resetInactivityTimer = () => {
-      window.clearTimeout(redirectTimer);
-      window.clearInterval(countdownTimer);
-
-      const deadline = Date.now() + inactivityDelay;
-      setSecondsRemaining(60);
-      countdownTimer = window.setInterval(() => {
-        setSecondsRemaining(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
-      }, 250);
-      redirectTimer = window.setTimeout(redirectToWhatsApp, inactivityDelay);
-    };
-
-    const activityEvents = ["pointerdown", "keydown", "touchstart"] as const;
-    resetInactivityTimer();
-    activityEvents.forEach((eventName) => window.addEventListener(eventName, resetInactivityTimer, { passive: true }));
+    const redirectDelay = 60_000;
+    const deadline = Date.now() + redirectDelay;
+    const countdownTimer = window.setInterval(() => {
+      setSecondsRemaining(Math.max(0, Math.ceil((deadline - Date.now()) / 1000)));
+    }, 250);
+    const redirectTimer = window.setTimeout(() => {
+      setSecondsRemaining(0);
+      window.location.assign(bookingUrl);
+    }, redirectDelay);
 
     return () => {
       window.clearTimeout(redirectTimer);
       window.clearInterval(countdownTimer);
-      activityEvents.forEach((eventName) => window.removeEventListener(eventName, resetInactivityTimer));
     };
   }, [bookingUrl]);
 
@@ -77,7 +70,7 @@ export function SingaporeEasterLanding({ serverNow }: { serverNow: string }) {
     </section>
     <section className="singapore-campaign__booking" aria-label="Book the Singapore Easter package">
       <a href={bookingUrl} className="singapore-campaign__cta">
-        <span>Reserve your Singapore spot</span>
+        <span className="singapore-campaign__cta-title"><WhatsAppIcon /><span>Reserve your Singapore spot</span></span>
         <small>Chat with TBIL on WhatsApp · {campaign.lines["line-1"].display}</small>
       </a>
     </section>
@@ -95,7 +88,7 @@ export function SingaporeEasterLanding({ serverNow }: { serverNow: string }) {
           <span>double occupancy</span>
           {earlyBird && <div><b>₦{campaign.prices.double.normal.toLocaleString("en-NG")}</b> normal price</div>}
           <small>{earlyBird ? "Early bird ends 31 January 2027" : "Travel dates: 26–31 March 2027"}</small>
-          <a href={doubleBookingUrl} className="singapore-campaign__price-cta">Book double occupancy</a>
+          <a href={doubleBookingUrl} className="singapore-campaign__price-cta"><WhatsAppIcon /><span>Book double occupancy</span></a>
           <a href={singleBookingUrl} className="singapore-campaign__secondary-link">Prefer a single room? From ₦{singlePrice.toLocaleString("en-NG")}</a>
         </div>
       </div>
@@ -117,7 +110,7 @@ export function SingaporeEasterLanding({ serverNow }: { serverNow: string }) {
     <section className="singapore-campaign__final">
       <p>Ready for an Easter to remember?</p>
       <h2>Your Singapore story starts here.</h2>
-      <a href={finalBookingUrl} className="singapore-campaign__final-cta">Reserve my Singapore spot</a>
+      <a href={finalBookingUrl} className="singapore-campaign__final-cta"><WhatsAppIcon /><span>Reserve my Singapore spot</span></a>
     </section>
   </main>;
 }

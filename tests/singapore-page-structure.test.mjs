@@ -67,16 +67,31 @@ test("keeps the desktop Singapore WhatsApp CTA compact and centred", async () =>
   assert.ok(stylesheet.includes("flex-direction: column"));
 });
 
-test("redirects inactive Singapore visitors to WhatsApp after one minute", async () => {
+test("marks every visual Singapore booking button with a WhatsApp icon", async () => {
+  const [component, stylesheet] = await Promise.all([
+    readFile(componentPath, "utf8"),
+    readFile(stylesheetPath, "utf8"),
+  ]);
+
+  assert.ok(component.includes("function WhatsAppIcon()"));
+  assert.equal((component.match(/<WhatsAppIcon \/>/g) ?? []).length, 3);
+  assert.ok(component.includes('aria-hidden="true"'));
+  assert.ok(stylesheet.includes(".singapore-campaign__whatsapp-icon"));
+});
+
+test("redirects Singapore visitors to WhatsApp one minute after the page opens", async () => {
   const [component, stylesheet] = await Promise.all([
     readFile(componentPath, "utf8"),
     readFile(stylesheetPath, "utf8"),
   ]);
 
   assert.ok(component.startsWith('"use client"'));
-  assert.ok(component.includes("const inactivityDelay = 60_000"));
-  assert.ok(component.includes("setSecondsRemaining(60)"));
+  assert.ok(component.includes("const redirectDelay = 60_000"));
+  assert.ok(component.includes("const deadline = Date.now() + redirectDelay"));
+  assert.ok(component.includes("useState(60)"));
   assert.ok(component.includes("window.location.assign(bookingUrl)"));
+  assert.ok(!component.includes("resetInactivityTimer"));
+  assert.ok(!component.includes("activityEvents"));
   assert.ok(component.includes("singapore-campaign__redirect-notice"));
   assert.ok(stylesheet.includes(".singapore-campaign__redirect-notice"));
 });
