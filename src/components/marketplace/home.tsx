@@ -1,21 +1,150 @@
-"use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { packages } from "@/lib/packages";
 import { PackageCard } from "./package-card";
+import { TripEnquiryForm } from "./trip-enquiry-form";
+import { packages } from "@/lib/packages";
+import styles from "./home.module.css";
 
-const hero = [
-  ["Your Next Adventure Starts Here", "Curated holidays, unforgettable experiences and trips designed around you.", "photo-1503220317375-aaad61436b1b"],
-  ["A little further from ordinary", "From city lights to quiet coastlines — make room for a story worth telling.", "photo-1469474968028-56623f02e42e"],
-  ["The world is waiting", "Hand-picked escapes, made effortlessly simple.", "photo-1500530855697-b586d89ba3ee"],
+const destinations = ["Dubai", "Doha", "Singapore", "London", "Cape Town", "Istanbul", "Bali"];
+
+const services = [
+  ["01", "Flight booking", "Smart domestic and international flight options, coordinated around your itinerary."],
+  ["02", "Hotel stays", "The right room, location and pace for the way you want to travel."],
+  ["03", "Holiday packages", "Thoughtful escapes that bring your stay, transfers and experiences together."],
+  ["04", "Visa support", "Clear guidance through the documents, timing and next steps for your destination."],
+  ["05", "Tours & experiences", "City days, local culture and memorable moments planned around your group."],
+  ["06", "Travel insurance", "Practical cover to help you travel with more confidence."],
 ];
-const cats = [["Beach escapes","12 packages","photo-1507525428034-b723cf961d3e"],["City breaks","18 packages","photo-1512453979798-5ea266f8880c"],["Adventure","9 packages","photo-1464822759023-fed622ff2c3b"],["Culture & food","14 packages","photo-1488646953014-85cb44e25828"]];
-export function Home() { const [slide,setSlide]=useState(0); const [q,setQ]=useState(""); const [tab,setTab]=useState("Destination"); const [trip,setTrip]=useState(false); const router=useRouter(); useEffect(()=>{const id=setInterval(()=>setSlide(s=>(s+1)%hero.length),5500);return()=>clearInterval(id)},[]); const current=hero[slide]; const matches=packages.filter(p=>p.destination.toLowerCase().includes(q.toLowerCase())); const explore=()=>router.push(`/holidays${q?`?search=${encodeURIComponent(q)}`:""}`); return <>
-  <section className="hero" style={{backgroundImage:`linear-gradient(180deg,rgba(8,20,40,.22),rgba(6,16,32,.86)),url(https://images.unsplash.com/${current[2]}?auto=format&fit=crop&w=2200&q=90)`}}><div className="hero-content"><p>TBILS HOLIDAYS & EXPERIENCES</p><h1>{current[0]}</h1><span>{current[1]}</span><div className="actions"><Link href="/holidays" className="primary-button">Explore holidays</Link><a href="#search" className="ghost-button">Find a destination</a></div></div><div className="hero-dots">{hero.map((_,i)=><button key={i} className={i===slide?"active":""} onClick={()=>setSlide(i)} aria-label={`Slide ${i+1}`} />)}</div></section>
-  <section id="search" className="search-wrap"><div className="search-panel"><div className="tabs">{["Destination","Holiday Package","Tour","Experience"].map(x=><button className={x===tab?"active":""} key={x} onClick={()=>setTab(x)}>{x}</button>)}</div><div className="search-fields"><label>Where do you want to go?<input value={q} onChange={e=>setQ(e.target.value)} placeholder={`Search ${tab.toLowerCase()}s, e.g. Dubai`} />{q && <div className="suggestions">{matches.slice(0,4).map(x=><Link key={x.slug} href={`/holidays/${x.slug}`}>{x.destination} Holiday Packages</Link>)}</div>}</label><label>Travel dates<input type="date" /></label><label>Travellers<input type="number" min="1" defaultValue="2" /></label><label>Budget<select defaultValue=""><option value="">Any budget</option><option>Under ₦500,000</option><option>₦500k – ₦1.5m</option></select></label><button onClick={explore} className="search-go">Explore</button></div><Link href="/holidays" className="flex-link">I&apos;m flexible — show me anywhere, any month →</Link></div></section>
-  <section className="section"><div className="container"><div className="section-head"><div><h2>Where will you go next?</h2><p>Browse holidays by the kind of trip you&apos;re craving.</p></div><Link href="/holidays">View all categories →</Link></div><div className="category-grid">{cats.map(c=><Link href="/holidays" className="category" key={c[0]} style={{backgroundImage:`linear-gradient(transparent,rgba(8,20,40,.86)),url(https://images.unsplash.com/${c[2]}?auto=format&fit=crop&w=900&q=80)`}}><h3>{c[0]}</h3><span>{c[1]}</span></Link>)}</div></div></section>
-  <section className="section white"><div className="container"><div className="section-head"><div><h2>Featured Holiday Packages</h2><p>Hand-picked trips, fully planned — accommodation, activities and transfers included.</p></div><Link href="/holidays">See all packages →</Link></div><div className="package-grid">{packages.slice(0,3).map(p=><PackageCard item={p} key={p.slug}/>)}</div></div></section>
-  <section className="qatar-home-promo"><div className="container qatar-home-promo__inner"><div><p>DESTINATION SPOTLIGHT</p><h2>Discover Qatar<br /><em>your way.</em></h2><span>From Doha city lights to quiet desert horizons, let us shape the perfect escape.</span><Link href="/qatar">Explore Qatar <b>↗</b></Link></div><div className="qatar-home-promo__image" role="img" aria-label="Skyline view of Doha" /></div></section>
-  <section className="section"><div className="container trip-band"><div><h2>Build your own trip</h2><p>Tell us your destination, dates and travel style — we&apos;ll put together a suggested itinerary you can customise from there.</p><button onClick={()=>setTrip(true)} className="primary-button">Build My Trip</button></div><img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=800&q=80" alt="Ocean escape"/></div></section>
-  <section className="why"><div className="container"><p className="gold">THE TBILS DIFFERENCE</p><h2>Why book with TBILS</h2><p className="why-intro">Everything about the way we build trips is designed to remove friction — so you can focus on the getaway.</p><div className="why-grid">{[["Fully planned trips","Accommodation, activities and transfers bundled into one clear itinerary."],["Flexible payment","Pay a deposit now and spread the rest, where available."],["African & global reach","Curated local and international escapes with insight."],["Real human support","Speak to a travel expert whenever you need help." ]].map((x,i)=><div className="why-card" key={x[0]}><small>0{i+1}</small><span className="why-rule"/><h3>{x[0]}</h3><p>{x[1]}</p></div>)}</div></div></section>{trip&&<div className="simple-modal" role="dialog" aria-modal="true"><div><button onClick={()=>setTrip(false)}>×</button><h2>Your custom trip starts here</h2><p>Choose a destination and our travel experts will turn this into a tailored itinerary.</p><select defaultValue="Dubai">{[...new Set(packages.map(p=>p.destination))].map(x=><option key={x}>{x}</option>)}</select><button className="primary-button" onClick={()=>setTrip(false)}>Generate my trip</button></div></div>}</> }
+
+const guides = [
+  ["Before you choose a destination", "How to match your trip to the kind of break you actually need."],
+  ["Planning your visa timeline", "Why starting early makes a world of difference to your travel plans."],
+  ["Travelling well as a group", "A few decisions that make group travel feel effortless for everyone."],
+];
+
+const faqs = [
+  ["What is included in a TBIL holiday package?", "Each package clearly lists what is included — typically accommodation, breakfast, transfers and the activities named. Flights and visa support are included only where the package says so."],
+  ["Can you help with visas?", "Yes. Share your destination and travel dates in the enquiry form and the TBIL team will explain the documents and timeline for your trip."],
+  ["Can I pay for my trip in instalments?", "Flexible payment guidance is available for eligible trips. Ask the team for a plan based on your destination, dates and traveller details."],
+  ["I have not chosen a destination yet. Can I still enquire?", "Absolutely. Select Other, tell us the kind of trip you want in the notes, and TBIL will help you narrow down the options."],
+];
+
+const whatsappUpdatesUrl = "https://wa.me/2348132656354?text=Hello%20TBIL%2C%20I%27d%20like%20to%20receive%20your%20travel%20updates%20on%20WhatsApp.";
+
+export function Home() {
+  return <div className={styles.page}>
+    <section className={`${styles.hero} concierge-hero`}>
+      <div className={styles.heroBackdrop} />
+      <div className={styles.heroInner}>
+        <div className={styles.heroCopy}>
+          <p className={styles.kicker}>Travel, made personal</p>
+          <h1>The world is closer than you think.</h1>
+          <p className={styles.heroLead}>From your first question to your return flight, TBIL handles the details that turn a good idea into a well-planned journey.</p>
+          <div className={styles.heroActions}>
+            <Link href="/holidays">Explore live packages <span aria-hidden="true">↗</span></Link>
+            <a href="#plan-your-trip">Plan a custom trip</a>
+          </div>
+          <dl className={styles.heroProof}>
+            <div><dt>Visa</dt><dd>Guidance from start to finish</dd></div>
+            <div><dt>Travel</dt><dd>Flights, stays and experiences</dd></div>
+            <div><dt>People</dt><dd>Real help on WhatsApp</dd></div>
+          </dl>
+        </div>
+        <div className={styles.heroForm}>
+          <TripEnquiryForm idPrefix="hero-trip" title="Let’s plan your next escape." compact />
+        </div>
+      </div>
+    </section>
+
+    <section className={`${styles.ticker} concierge-ticker`} aria-label="Destinations TBIL can help you explore">
+      <p className={styles.screenReader}>Destinations: {destinations.join(", ")}.</p>
+      <div className={styles.tickerViewport} aria-hidden="true">
+        <div className={styles.tickerTrack}>{[...destinations, ...destinations].map((destination, index) => <span key={`${destination}-${index}`}>✦ {destination}</span>)}</div>
+      </div>
+    </section>
+
+    <section className={styles.introduction}>
+      <div className={styles.narrow}>
+        <p className={styles.kicker}>A travel partner, not just a booking link</p>
+        <h2>Every part of the journey, covered.</h2>
+        <p>TBIL brings flights, stays, visas and experiences into one considered plan — so your trip feels exciting long before it feels complicated.</p>
+      </div>
+      <div className={styles.trustStrip}>
+        <p><b>Clear planning</b><span>Know what comes next before you commit.</span></p>
+        <p><b>Flexible guidance</b><span>Shape the trip around your timing and budget.</span></p>
+        <p><b>Human support</b><span>Speak directly with a TBIL travel expert.</span></p>
+      </div>
+    </section>
+
+    <section className={`${styles.services} concierge-services`} aria-labelledby="services-title">
+      <div className={styles.sectionHeading}>
+        <p className={styles.kicker}>What TBIL takes care of</p>
+        <h2 id="services-title">A smoother way to see more.</h2>
+      </div>
+      <div className={styles.serviceGrid}>
+        {services.map(([number, title, copy]) => <article key={title}>
+          <span>{number}</span>
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </article>)}
+      </div>
+    </section>
+
+    <section className={`${styles.packages} concierge-packages`} aria-labelledby="packages-title">
+      <div className={styles.sectionHeadingRow}>
+        <div>
+          <p className={styles.kicker}>A few places to begin</p>
+          <h2 id="packages-title">Journeys worth making time for.</h2>
+        </div>
+        <Link href="/holidays">See all holiday packages <span aria-hidden="true">↗</span></Link>
+      </div>
+      <div className={styles.packageGrid}>{packages.slice(0, 3).map((item) => <PackageCard key={item.slug} item={item} />)}</div>
+    </section>
+
+    <section className={styles.spotlight}>
+      <div className={styles.spotlightImage} role="img" aria-label="Singapore skyline beside Marina Bay at sunset" />
+      <div className={styles.spotlightCopy}>
+        <p className={styles.kicker}>TBIL travel dispatch</p>
+        <h2>Singapore is calling this Easter.</h2>
+        <p>Six days of city lights, iconic sights, easy visa support and thoughtful travel planning — all arranged in one package.</p>
+        <Link href="/packages/singapore-easter-2027">Explore Singapore Easter 2027 <span aria-hidden="true">↗</span></Link>
+      </div>
+    </section>
+
+    <section className={`${styles.guides} concierge-guides`} aria-labelledby="guides-title">
+      <div className={styles.sectionHeadingRow}>
+        <div>
+          <p className={styles.kicker}>TBIL field notes</p>
+          <h2 id="guides-title">Travel better before you take off.</h2>
+        </div>
+        <a href={whatsappUpdatesUrl}>Get travel updates on WhatsApp <span aria-hidden="true">↗</span></a>
+      </div>
+      <div className={styles.guideGrid}>{guides.map(([title, copy], index) => <article key={title}>
+        <span>0{index + 1}</span>
+        <h3>{title}</h3>
+        <p>{copy}</p>
+        <a href="#plan-your-trip">Talk it through with TBIL <span aria-hidden="true">↗</span></a>
+      </article>)}</div>
+    </section>
+
+    <section className={`${styles.faq} concierge-faq`} aria-labelledby="faq-title">
+      <div className={styles.faqIntro}>
+        <p className={styles.kicker}>Useful to know</p>
+        <h2 id="faq-title">Questions before you book.</h2>
+        <p>Not sure where to begin? Start with these, then share the rest of your plans with TBIL.</p>
+      </div>
+      <div className={styles.faqList}>{faqs.map(([question, answer]) => <details key={question}>
+        <summary>{question}<span aria-hidden="true">+</span></summary>
+        <p>{answer}</p>
+      </details>)}</div>
+    </section>
+
+    <section id="plan-your-trip" className={`${styles.close} concierge-close`} aria-labelledby="close-title">
+      <div className={styles.closeCopy}>
+        <p className={styles.kicker}>Your next chapter starts here</p>
+        <h2 id="close-title">Tell us where you want to go.</h2>
+        <p>Whether you have every detail mapped out or only a feeling you want to follow, TBIL will help build the trip around you.</p>
+      </div>
+      <TripEnquiryForm idPrefix="closing-trip" title="Start your travel conversation." />
+    </section>
+  </div>;
+}
