@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HeroSlideshow } from "./hero-slideshow";
 import { PackageCard } from "./package-card";
 import { TripEnquiryForm } from "./trip-enquiry-form";
 import { packages } from "@/lib/packages";
@@ -33,12 +34,12 @@ const whatsappUpdatesUrl = "https://wa.me/2348132656354?text=Hello%20TBIL%2C%20I
 export function Home() {
   return <div className={styles.page}>
     <section className={`${styles.hero} concierge-hero`}>
-      <div className={styles.heroBackdrop} />
+      <HeroSlideshow />
       <div className={styles.heroInner}>
         <div className={styles.heroCopy}>
-          <p className={styles.kicker}>Travel, made personal</p>
-          <h1>The world is closer than you think.</h1>
-          <p className={styles.heroLead}>From your first question to your return flight, TBIL handles the details that turn a good idea into a well-planned journey.</p>
+          <p className={styles.kicker}>Holiday packages from Nigeria</p>
+          <h1>The world is yours to explore.</h1>
+          <p className={styles.heroLead}>Premium travel packages, seamless booking and memorable holiday experiences — thoughtfully planned around the way you want to see the world.</p>
           <div className={styles.heroActions}>
             <Link href="/holidays">Explore live packages <span aria-hidden="true">↗</span></Link>
             <a href="#plan-your-trip">Plan a custom trip</a>
@@ -48,9 +49,6 @@ export function Home() {
             <div><dt>Travel</dt><dd>Flights, stays and experiences</dd></div>
             <div><dt>People</dt><dd>Real help on WhatsApp</dd></div>
           </dl>
-        </div>
-        <div className={styles.heroForm}>
-          <TripEnquiryForm idPrefix="hero-trip" title="Let’s plan your next escape." compact />
         </div>
       </div>
     </section>

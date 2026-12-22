@@ -56,6 +56,23 @@ test("renders the TBIL travel-concierge homepage journey", async () => {
   assert.ok(!home.includes('className="search-wrap"'));
 });
 
+test("uses the approved editorial hero while keeping trip planning below the fold", async () => {
+  const [home, stylesheet] = await Promise.all([
+    readFile(homePath, "utf8"),
+    readFile(stylesheetPath, "utf8"),
+  ]);
+
+  assert.ok(home.includes('import { HeroSlideshow } from "./hero-slideshow"'));
+  assert.ok(home.includes("<HeroSlideshow />"));
+  assert.ok(home.includes("The world is yours to explore."));
+  assert.ok(home.includes('href="/holidays"'));
+  assert.ok(home.includes('href="#plan-your-trip"'));
+  assert.equal((home.match(/<TripEnquiryForm/g) ?? []).length, 1);
+  assert.ok(stylesheet.includes(".heroSlideshow"));
+  assert.ok(!home.includes("className={styles.heroForm}"));
+  assert.ok(!stylesheet.includes("grid-template-columns: minmax(0, 0.92fr)"));
+});
+
 test("keeps the destination ticker readable when reduced motion is requested", async () => {
   const stylesheet = await readFile(stylesheetPath, "utf8");
 
