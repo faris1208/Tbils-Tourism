@@ -7,6 +7,7 @@ import {
   validateTripEnquiry,
   type TripEnquiryInput,
 } from "@/lib/trip-enquiry.mjs";
+import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import styles from "./trip-enquiry-form.module.css";
 
 type TripEnquiryFormProps = {
@@ -100,7 +101,7 @@ export function TripEnquiryForm({ idPrefix, title, compact = false }: TripEnquir
         <button type="submit">Send my trip enquiry <span aria-hidden="true">↗</span></button>
       </div>
       </fieldset>
-      <a className={styles.whatsappFallback} href={preparedWhatsAppUrl ?? `https://wa.me/${HOME_WHATSAPP_NUMBER}`}>{preparedWhatsAppUrl ? "Retry your prepared WhatsApp message" : "Chat directly on WhatsApp"}</a>
+      <a className={styles.whatsappFallback} href={preparedWhatsAppUrl ?? `https://wa.me/${HOME_WHATSAPP_NUMBER}`}><WhatsAppIcon />{preparedWhatsAppUrl ? "Retry your prepared WhatsApp message" : "Chat directly on WhatsApp"}</a>
     </form>
   </section>;
 }

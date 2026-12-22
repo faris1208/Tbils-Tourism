@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 import { CurrentDeals } from "./current-deals";
 import { HeroSlideshow } from "./hero-slideshow";
 import { TripEnquiryForm } from "./trip-enquiry-form";
@@ -20,6 +21,12 @@ const faqs = [
   ["Can you help with visas?", "Yes. Share your destination and travel dates in the enquiry form and the TBIL team will explain the documents and timeline for your trip."],
   ["Can I pay for my trip in instalments?", "Flexible payment guidance is available for eligible trips. Ask the team for a plan based on your destination, dates and traveller details."],
   ["I have not chosen a destination yet. Can I still enquire?", "Absolutely. Select Other, tell us the kind of trip you want in the notes, and TBIL will help you narrow down the options."],
+];
+
+const contactOptions = [
+  ["WhatsApp", "0813 265 6354", "https://wa.me/2348132656354"],
+  ["Plan with an expert", "Start your trip conversation", "https://wa.me/2348132656354?text=Hello%20TBIL%2C%20I%27d%20like%20help%20planning%20a%20trip."],
+  ["Travel support", "Clear answers before you book", "https://wa.me/2348132656354?text=Hello%20TBIL%2C%20I%20have%20a%20travel%20question."],
 ];
 
 export function Home() {
@@ -112,11 +119,18 @@ export function Home() {
 
     <section id="plan-your-trip" className={`${styles.close} concierge-close`} aria-labelledby="close-title">
       <div className={styles.closeCopy}>
-        <p className={styles.kicker}>Your next chapter starts here</p>
-        <h2 id="close-title">Tell us where you want to go.</h2>
-        <p>Whether you have every detail mapped out or only a feeling you want to follow, TBIL will help build the trip around you.</p>
+        <p className={styles.kicker}>Get in touch</p>
+        <h2 id="close-title">Let’s plan your <em>next</em> adventure.</h2>
+        <p>Our travel experts are ready to turn an idea into a clear, considered journey — from quick bookings to tailored holiday plans.</p>
+        <div className={styles.closeContacts}>
+          {contactOptions.map(([label, value, href], index) => <a href={href} key={label} target="_blank" rel="noreferrer">
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <p><b>{label}</b><strong>{value}</strong></p>
+            <i aria-hidden="true"><WhatsAppIcon /></i>
+          </a>)}
+        </div>
       </div>
-      <TripEnquiryForm idPrefix="closing-trip" title="Start your travel conversation." />
+      <TripEnquiryForm idPrefix="closing-trip" title="Plan a custom trip." />
     </section>
   </div>;
 }

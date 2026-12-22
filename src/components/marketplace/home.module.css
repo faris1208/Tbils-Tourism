@@ -110,21 +110,27 @@
 .guideGrid p { max-width: 24rem; margin: 0; color: #526174; font-size: 0.85rem; line-height: 1.6; }
 .guideGrid a { align-self: flex-start; min-height: 0; margin-top: auto; padding: 1rem 0 0; border: 0; color: var(--ink); font-size: 0.62rem; }
 
-.faq { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: clamp(3rem, 9vw, 10rem); padding: clamp(5rem, 9vw, 8rem) max(1.25rem, calc((100vw - 70rem) / 2)); background: #fffdf8; }
-.faqIntro h2 { max-width: 8ch; font-size: clamp(3rem, 5vw, 5rem); }
-.faqIntro > p:last-child { max-width: 26rem; margin: 1.5rem 0 0; color: #59687a; line-height: 1.65; }
-.faqList { border-top: 1px solid #cfc0a1; }
-.faqList details { border-bottom: 1px solid #cfc0a1; }
-.faqList summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 0; cursor: pointer; font: 400 clamp(1.08rem, 1.8vw, 1.4rem)/1.25 "Iowan Old Style", Georgia, serif; letter-spacing: -0.025em; list-style: none; }
+.faq { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: clamp(3rem, 9vw, 10rem); padding: clamp(4.5rem, 8vw, 7rem) max(1.25rem, calc((100vw - 76rem) / 2)); background: radial-gradient(circle at 88% 10%, #1e5b6833 0, transparent 27%), #061f43; color: #fffdf8; }
+.faqIntro { align-self: start; padding-top: .45rem; }.faq .kicker { display:flex; align-items:center; gap:.7rem; color:#edc86f; }.faq .kicker::before { width:2rem; height:1px; content:""; background:currentColor; }
+.faqIntro h2 { max-width: 8ch; color:#fffdf8; font-size: clamp(3.1rem, 5vw, 5rem); }
+.faqIntro > p:last-child { max-width: 26rem; margin: 1.3rem 0 0; color: #c7d5df; line-height: 1.65; }
+.faqList { counter-reset: question; border-top: 1px solid #ffffff2b; }
+.faqList details { position:relative; counter-increment:question; border-bottom: 1px solid #ffffff2b; transition:background .2s ease; }.faqList details[open] { background:#ffffff08; }
+.faqList summary { display: grid; grid-template-columns: 2.2rem 1fr auto; align-items: center; gap: 1rem; padding: 1.35rem 1rem; cursor: pointer; color:#fffdf8; font: 400 clamp(1.08rem, 1.8vw, 1.4rem)/1.25 "Iowan Old Style", Georgia, serif; letter-spacing: -0.025em; list-style: none; }
+.faqList summary::before { content:"0" counter(question); color:#edc86f; font:800 .6rem/1 "Avenir Next",sans-serif; letter-spacing:.12em; }
 .faqList summary::-webkit-details-marker { display: none; }
-.faqList summary span { flex: 0 0 auto; color: #b0802b; font-family: "Avenir Next", sans-serif; font-size: 1.5rem; }
+.faqList summary span { flex: 0 0 auto; color: #edc86f; font-family: "Avenir Next", sans-serif; font-size: 1.5rem; }
 .faqList details[open] summary span { transform: rotate(45deg); }
-.faqList p { max-width: 41rem; margin: 0; padding: 0 2rem 1.5rem 0; color: #526174; font-size: 0.9rem; line-height: 1.7; }
+.faqList p { max-width: 41rem; margin: 0; padding: 0 3rem 1.5rem 4.2rem; color: #c7d5df; font-size: 0.9rem; line-height: 1.7; }
 
-.close { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(24rem, 0.9fr); gap: clamp(3rem, 8vw, 8rem); align-items: center; padding: clamp(5rem, 10vw, 9rem) max(1.25rem, calc((100vw - 76rem) / 2)); background: radial-gradient(circle at 13% 10%, #28616e 0, transparent 28%), linear-gradient(130deg, #06172f, #0b2e52); color: #fffdf8; }
-.close .kicker { color: #edc86f; }
-.close h2 { max-width: 8ch; font-size: clamp(3.5rem, 5.8vw, 5.8rem); }
-.closeCopy > p:last-child { max-width: 31rem; margin: 1.5rem 0 0; color: #d9e4e7; line-height: 1.7; }
+.close { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(18rem,.82fr) minmax(30rem,1fr); gap:clamp(2rem,5vw,5.5rem); align-items:start; padding:clamp(3.5rem,6vw,5.75rem) max(1.25rem,calc((100vw - 76rem)/2)); overflow:hidden; background:radial-gradient(circle at 14% 14%,#1d596b 0,transparent 26%),linear-gradient(130deg,#061a35,#063563); color:#fffdf8; }
+.close::before { position:absolute; z-index:-1; right:-.08em; bottom:-.45em; content:"TBIL"; color:#ffffff07; font:400 clamp(8rem,19vw,17rem)/1 "Iowan Old Style",Georgia,serif; letter-spacing:-.1em; }
+.close .kicker { display:flex; align-items:center; gap:.7rem; color:#edc86f; }.close .kicker::before { width:2rem; height:1px; content:""; background:#edc86f; }
+.closeCopy { padding-top:.15rem; }
+.close h2 { max-width:10ch; font-size:clamp(3rem,4.5vw,4.6rem); }.close h2 em { color:#ff8b20; font-style:italic; }
+.closeCopy > p:last-child { max-width:29rem; margin:1.35rem 0 0; color:#cad9e4; font-size:1rem; line-height:1.72; }
+.closeContacts { display:grid; gap:.65rem; max-width:31rem; margin-top:2rem; }.closeContacts a { display:grid; grid-template-columns:2.2rem 1fr auto; gap:.75rem; align-items:center; min-height:3.5rem; padding:.7rem .8rem; border:1px solid #ffffff21; color:#fffdf8; text-decoration:none; transition:border-color .2s ease,background .2s ease,transform .2s ease; }.closeContacts a:hover { border-color:#edc86f; background:#ffffff0a; transform:translateX(.25rem); }.closeContacts a>span { color:#edc86f; font:800 .6rem/1 "Avenir Next",sans-serif; letter-spacing:.08em; }.closeContacts p { display:grid; gap:.2rem; margin:0; }.closeContacts b { color:#94aac0; font:800 .57rem/1.2 "Avenir Next",sans-serif; letter-spacing:.13em; text-transform:uppercase; }.closeContacts strong { color:#fffdf8; font:600 .84rem/1.25 "Avenir Next",sans-serif; }.closeContacts i { display:grid; width:1.2rem; height:1.2rem; place-items:center; color:#56d7a0; font-style:normal; }.closeContacts i svg { width:100%; height:100%; }
+.close > section { position:relative; box-shadow:.7rem .7rem 0 #02122640; }
 
 @keyframes ticker { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .tickerViewport { overflow: visible; } .tickerTrack { width: 100%; flex-wrap: wrap; justify-content: center; animation: none; transform: none; } .tickerDuplicate { display: none; } .heroSlide { display: none; transition: none; transform: none; } .heroSlideActive { display: block; } .heroActions a, .sectionHeadingRow > a, .spotlightCopy a, .guideGrid a { transition: none; } }
@@ -133,6 +139,7 @@
   .hero { padding-top: 7rem; }
   .close { grid-template-columns: 1fr; }
   .heroCopy { max-width: 43rem; }
+  .introduction { grid-template-columns: 1fr; gap: 2.5rem; }
   .serviceGrid, .packageGrid { grid-template-columns: repeat(2, 1fr); }
   .packageGrid > :last-child { grid-column: 1 / -1; }
   .spotlight { grid-template-columns: 1fr; }
@@ -142,7 +149,12 @@
 
 @media (max-width: 640px) {
   .hero { min-height: 0; padding: 6.5rem 1rem 1rem; }
-  .hero h1 { font-size: clamp(3.6rem, 17vw, 5.1rem); }
+  .hero h1 { font-size: clamp(3rem, 14vw, 4.2rem); }
+  .introduction h2 { font-size: clamp(2.55rem, 12vw, 3.45rem); }
+  .services h2 { font-size: clamp(2.55rem, 12vw, 3.4rem); }
+  .spotlightCopy h2 { font-size: clamp(2.7rem, 12vw, 3.55rem); }
+  .faqIntro h2 { font-size: clamp(2.65rem, 12vw, 3.5rem); }
+  .close h2 { font-size: clamp(2.65rem, 12vw, 3.5rem); }
   .heroProof, .trustStrip, .serviceGrid, .packageGrid, .guideGrid, .sectionHeading, .servicesLead { grid-template-columns: 1fr; }
   .heroProof { gap: 0; }
   .heroProof div { padding: 0.75rem 0; border-bottom: 1px solid #ffffff2e; }
@@ -150,13 +162,21 @@
   .trustStrip p:last-child { border-bottom: 0; }
   .sectionHeadingRow { align-items: flex-start; flex-direction: column; gap: 1.5rem; }
   .sectionHeadingRow > a { width: 100%; justify-content: space-between; box-sizing: border-box; }
-  .serviceGrid article { min-height: 0; padding: 1.25rem 0; border-right: 0; }
-  .serviceGrid h3 { margin-top: 1.2rem; }
+  .services { padding-block: 3.5rem; }
+  .servicesLead { gap: 1.65rem; padding-bottom: 1.65rem; }
+  .servicesMessage { padding: .9rem 0 .9rem 1rem; }
+  .servicesMessage p { margin: .65rem 0 .85rem; font-size: .88rem; }
+  .serviceGrid { margin-top: .4rem; border-left: 0; }
+  .serviceGrid article { display: grid; grid-template-columns: 2rem minmax(0, 1fr); column-gap: .8rem; min-height: 0; padding: 1.2rem 0; border-right: 0; }
+  .serviceGrid span { grid-row: 1 / span 2; padding-top: .25rem; }
+  .serviceGrid h3 { grid-column: 2; max-width: none; margin: 0; font-size: 1.6rem; }
+  .serviceGrid p { grid-column: 2; margin-top: .45rem; font-size: .82rem; }
   .packageGrid > :last-child { grid-column: auto; }
-  .spotlightImage { min-height: 23rem; }
+  .spotlightImage { display: none; }
   .spotlightCopy { min-height: 0; padding: 3.5rem 1.25rem; }
   .guideGrid { background: transparent; border: 0; gap: 1rem; }
   .guideGrid article { min-height: 16rem; border: 1px solid #cdbf9f; }
   .faq { gap: 2.5rem; }
-  .close { gap: 2.5rem; padding: 5rem 1rem; }
+  .close { gap: 2.25rem; padding: 3.75rem 1rem; }
+  .closeContacts { max-width:none; }
 }

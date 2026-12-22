@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { WhatsAppIcon } from "@/components/icons/whatsapp-icon";
 
 const whatsappMessage = "Hello TBILS, I would like to apply for the Christmas in Qatar package (21–27 December 2026).";
 const whatsappContacts = [
@@ -21,7 +22,7 @@ const itinerary = [
 function WhatsAppButtons({ className = "", buttonClassName = "", showBookingLineLabel = false }: { className?: string; buttonClassName?: string; showBookingLineLabel?: boolean }) {
   return <div className={`qatar-offer__cta-group ${className}`} aria-label="Contact TBILS on WhatsApp">
     {showBookingLineLabel && <p className="qatar-offer__cta-group-label">Choose a booking line</p>}
-    {whatsappContacts.map(({ number, displayNumber }) => <a key={number} className={`qatar-offer__cta ${buttonClassName}`} href={whatsappUrl(number)} target="_blank" rel="noreferrer"><b className="qatar-offer__cta-label">Apply Now</b><em className="qatar-offer__cta-number">{displayNumber}</em></a>)}
+    {whatsappContacts.map(({ number, displayNumber }) => <a key={number} className={`qatar-offer__cta ${buttonClassName}`} href={whatsappUrl(number)} target="_blank" rel="noreferrer"><b className="qatar-offer__cta-label"><WhatsAppIcon />Apply Now</b><em className="qatar-offer__cta-number">{displayNumber}</em></a>)}
   </div>;
 }
 
