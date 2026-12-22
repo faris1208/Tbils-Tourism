@@ -4,6 +4,7 @@ import test from "node:test";
 
 const homePath = new URL("../src/components/marketplace/home.tsx", import.meta.url);
 const stylesheetPath = new URL("../src/components/marketplace/home.module.css", import.meta.url);
+const slideshowPath = new URL("../src/components/marketplace/hero-slideshow.tsx", import.meta.url);
 const heroImagePaths = [
   new URL("../public/herosection-image/tbil-maldives-luxury-resort-hero.jpg", import.meta.url),
   new URL("../public/herosection-image/tbil-sydney-harbour-sunset-hero.jpg", import.meta.url),
@@ -20,6 +21,18 @@ test("publishes SEO-named local hero imagery instead of WhatsApp source filename
 
   const home = await readFile(homePath, "utf8");
   assert.ok(!home.includes("WhatsApp Image"));
+});
+
+test("rotates local hero imagery without motion for visitors who opt out", async () => {
+  const slideshow = await readFile(slideshowPath, "utf8");
+
+  for (const imagePath of heroImagePaths) {
+    assert.ok(slideshow.includes(`/herosection-image/${imagePath.pathname.split("/").at(-1)}`));
+  }
+
+  for (const behaviour of ["useEffect", "matchMedia", "prefers-reduced-motion", "6000", "clearInterval", 'alt=""', 'aria-hidden="true"']) {
+    assert.ok(slideshow.includes(behaviour), `missing slideshow behaviour: ${behaviour}`);
+  }
 });
 
 test("renders the TBIL travel-concierge homepage journey", async () => {
