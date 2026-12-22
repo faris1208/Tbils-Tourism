@@ -53,7 +53,7 @@ a:focus-visible, button:focus-visible {
 
 @media (max-width: 40rem) {
   .site-header__inner { min-height: 4rem; }
-  .site-header__cta { display: none; }.site-nav{gap:.8rem}.nav-actions{gap:.7rem}.site-nav li:nth-child(n+4){display:none}
+  .site-header__cta { padding:.65rem .75rem;font-size:.7rem; }.site-nav{gap:.8rem}.nav-actions{gap:.7rem}
   .site-footer__inner { align-items: flex-start; flex-direction: column; }
 }
 

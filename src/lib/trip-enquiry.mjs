@@ -30,6 +30,11 @@ export function validateTripEnquiry(input = {}) {
       .map(([field, message]) => [field, message]),
   );
 
+  const travellers = trimmedValue(input.travellers);
+  if (travellers && !/^[1-9]\d*$/.test(travellers)) {
+    errors.travellers = "Enter a whole number of travellers.";
+  }
+
   return { valid: Object.keys(errors).length === 0, errors };
 }
 

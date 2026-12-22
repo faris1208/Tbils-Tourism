@@ -41,6 +41,15 @@ test("reports every missing required trip-enquiry field", () => {
   );
 });
 
+test("requires the traveller count to be a positive whole number", () => {
+  for (const travellers of ["0", "-3", "0.5"]) {
+    assert.deepEqual(validateTripEnquiry({ ...validEnquiry, travellers }), {
+      valid: false,
+      errors: { travellers: "Enter a whole number of travellers." },
+    });
+  }
+});
+
 test("builds a readable TBIL WhatsApp enquiry using the primary booking line", () => {
   const url = new URL(tripEnquiryWhatsAppUrl(validEnquiry));
 
@@ -52,10 +61,10 @@ test("builds a readable TBIL WhatsApp enquiry using the primary booking line", (
   );
 });
 
-test("keeps the trip-enquiry form accessible and routes valid submissions to WhatsApp", async () => {
+test("keeps the trip-enquiry form safe before hydration and recoverable after WhatsApp handoff", async () => {
   const component = await readFile(componentPath, "utf8");
 
-  for (const feature of ["aria-describedby", "validateTripEnquiry", "window.location.assign", "HOME_WHATSAPP_NUMBER"]) {
+  for (const feature of ["aria-describedby", "validateTripEnquiry", "useSyncExternalStore", "disabled={!hydrated}", "window.open(whatsappUrl", "preparedWhatsAppUrl", "+234 813 265 6354"]) {
     assert.ok(component.includes(feature), `missing form behaviour: ${feature}`);
   }
 });

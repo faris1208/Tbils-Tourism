@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, FormEvent, useState } from "react";
+import { ChangeEvent, FormEvent, useState, useSyncExternalStore } from "react";
 import {
   HOME_WHATSAPP_NUMBER,
   tripEnquiryWhatsAppUrl,
@@ -30,10 +30,15 @@ const initialValues: Required<TripEnquiryInput> = {
 const destinations = ["Dubai", "Doha", "Singapore", "Cape Town", "Istanbul", "Bali", "London", "Other"];
 const travelTypes = ["Holiday package", "Flights", "Hotel stay", "Visa support", "Group trip", "Custom itinerary"];
 const budgets = ["Under ₦1,000,000", "₦1,000,000–₦2,000,000", "₦2,000,000–₦4,000,000", "₦4,000,000+", "I need guidance"];
+const subscribeToHydration = () => () => {};
+const getClientHydrationState = () => true;
+const getServerHydrationState = () => false;
 
 export function TripEnquiryForm({ idPrefix, title, compact = false }: TripEnquiryFormProps) {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [preparedWhatsAppUrl, setPreparedWhatsAppUrl] = useState<string | null>(null);
+  const hydrated = useSyncExternalStore(subscribeToHydration, getClientHydrationState, getServerHydrationState);
 
   const updateValue = (event: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const field = event.target.name as keyof TripEnquiryInput;
@@ -51,7 +56,11 @@ export function TripEnquiryForm({ idPrefix, title, compact = false }: TripEnquir
     const validation = validateTripEnquiry(values);
     setErrors(validation.errors);
 
-    if (validation.valid) window.location.assign(tripEnquiryWhatsAppUrl(values));
+    if (validation.valid) {
+      const whatsappUrl = tripEnquiryWhatsAppUrl(values);
+      setPreparedWhatsAppUrl(whatsappUrl);
+      window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    }
   };
 
   const fieldProps = (field: keyof TripEnquiryInput) => ({
@@ -73,7 +82,9 @@ export function TripEnquiryForm({ idPrefix, title, compact = false }: TripEnquir
       <h2 id={`${idPrefix}-title`}>{title}</h2>
       {!compact && <span>Tell us where you want to go. A TBIL travel expert will guide the next step on WhatsApp.</span>}
     </div>
-    <form className={styles.form} noValidate onSubmit={submit}>
+    <p className={styles.status} aria-live="polite">{preparedWhatsAppUrl ? <>Your message is ready. If WhatsApp did not open, use the retry link below.</> : <>Need a quick answer? TBIL is on WhatsApp at <b>+234 813 265 6354</b>.</>}</p>
+    <form className={styles.form} method="post" noValidate onSubmit={submit}>
+      <fieldset className={styles.fieldset} disabled={!hydrated}>
       <div className={styles.grid}>
         <label className={styles.field}>Your name<input autoComplete="name" placeholder="Ada Ojo" {...fieldProps("name")} />{error("name")}</label>
         <label className={styles.field}>WhatsApp number<input autoComplete="tel" inputMode="tel" placeholder="0801 234 5678" {...fieldProps("phone")} />{error("phone")}</label>
@@ -87,8 +98,9 @@ export function TripEnquiryForm({ idPrefix, title, compact = false }: TripEnquir
       </div>
       <div className={styles.actions}>
         <button type="submit">Send my trip enquiry <span aria-hidden="true">↗</span></button>
-        <a href={`https://wa.me/${HOME_WHATSAPP_NUMBER}`}>Chat directly on WhatsApp</a>
       </div>
+      </fieldset>
+      <a className={styles.whatsappFallback} href={preparedWhatsAppUrl ?? `https://wa.me/${HOME_WHATSAPP_NUMBER}`}>{preparedWhatsAppUrl ? "Retry your prepared WhatsApp message" : "Chat directly on WhatsApp"}</a>
     </form>
   </section>;
 }

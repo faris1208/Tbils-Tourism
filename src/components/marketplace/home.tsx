@@ -58,7 +58,7 @@ export function Home() {
     <section className={`${styles.ticker} concierge-ticker`} aria-label="Destinations TBIL can help you explore">
       <p className={styles.screenReader}>Destinations: {destinations.join(", ")}.</p>
       <div className={styles.tickerViewport} aria-hidden="true">
-        <div className={styles.tickerTrack}>{[...destinations, ...destinations].map((destination, index) => <span key={`${destination}-${index}`}>✦ {destination}</span>)}</div>
+        <div className={styles.tickerTrack}>{[...destinations, ...destinations].map((destination, index) => <span className={index >= destinations.length ? styles.tickerDuplicate : undefined} key={`${destination}-${index}`}>✦ {destination}</span>)}</div>
       </div>
     </section>
 
