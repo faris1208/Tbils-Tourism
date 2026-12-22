@@ -40,7 +40,8 @@ export function TripEnquiryForm({ idPrefix, title, compact = false }: TripEnquir
     setValues((current) => ({ ...current, [field]: event.target.value }));
     setErrors((current) => {
       if (!current[field]) return current;
-      const { [field]: _resolved, ...remaining } = current;
+      const remaining = { ...current };
+      delete remaining[field];
       return remaining;
     });
   };
