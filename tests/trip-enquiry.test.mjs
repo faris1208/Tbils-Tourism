@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { tripEnquiryWhatsAppUrl, validateTripEnquiry } from "../src/lib/trip-enquiry.mjs";
+
+const componentPath = new URL("../src/components/marketplace/trip-enquiry-form.tsx", import.meta.url);
 
 const validEnquiry = {
   name: "Ada Ojo",
@@ -47,4 +50,12 @@ test("builds a readable TBIL WhatsApp enquiry using the primary booking line", (
     url.searchParams.get("text"),
     "Hello TBIL, I’d like help planning a trip.\n\nName: Ada Ojo\nWhatsApp: 0801 234 5678\nEmail: ada@example.com\nDestination: Singapore\nTravel type: Holiday package\nTravel dates: 26–31 March 2027\nTravellers: 2\nBudget: ₦3,000,000–₦3,500,000\nNotes: Food & culture — no red-eye flights",
   );
+});
+
+test("keeps the trip-enquiry form accessible and routes valid submissions to WhatsApp", async () => {
+  const component = await readFile(componentPath, "utf8");
+
+  for (const feature of ["aria-describedby", "validateTripEnquiry", "window.location.assign", "HOME_WHATSAPP_NUMBER"]) {
+    assert.ok(component.includes(feature), `missing form behaviour: ${feature}`);
+  }
 });
