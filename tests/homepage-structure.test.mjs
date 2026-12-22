@@ -42,8 +42,7 @@ test("renders the TBIL travel-concierge homepage journey", async () => {
     "concierge-hero",
     "concierge-ticker",
     "concierge-services",
-    "concierge-packages",
-    "concierge-guides",
+    "<CurrentDeals />",
     "concierge-faq",
     "concierge-close",
   ]) {
@@ -51,7 +50,7 @@ test("renders the TBIL travel-concierge homepage journey", async () => {
   }
 
   assert.ok(home.includes("<TripEnquiryForm"));
-  assert.ok(home.includes("packages.slice(0, 3)"));
+  assert.ok(home.includes('import { CurrentDeals } from "./current-deals"'));
   assert.ok(!home.includes("setInterval("));
   assert.ok(!home.includes('className="search-wrap"'));
 });
