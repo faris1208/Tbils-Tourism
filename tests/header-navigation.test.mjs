@@ -21,6 +21,8 @@ test("routes global planning and footer contact actions into the concierge flow"
   ]);
 
   assert.ok(header.includes('href="/#plan-your-trip"'));
+  assert.ok(header.includes('aria-controls="explore-menu"'));
+  assert.ok(header.includes("Escape"));
   assert.ok(footer.includes("WhatsApp"));
   assert.ok(footer.includes("https://wa.me/2348132656354"));
   assert.ok(!globals.includes(".site-nav li:nth-child(n+4){display:none}"));

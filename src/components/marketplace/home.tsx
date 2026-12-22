@@ -1,8 +1,7 @@
 import Link from "next/link";
+import { CurrentDeals } from "./current-deals";
 import { HeroSlideshow } from "./hero-slideshow";
-import { PackageCard } from "./package-card";
 import { TripEnquiryForm } from "./trip-enquiry-form";
-import { packages } from "@/lib/packages";
 import styles from "./home.module.css";
 
 const destinations = ["Dubai", "Doha", "Singapore", "London", "Cape Town", "Istanbul", "Bali"];
@@ -16,20 +15,12 @@ const services = [
   ["06", "Travel insurance", "Practical cover to help you travel with more confidence."],
 ];
 
-const guides = [
-  ["Before you choose a destination", "How to match your trip to the kind of break you actually need."],
-  ["Planning your visa timeline", "Why starting early makes a world of difference to your travel plans."],
-  ["Travelling well as a group", "A few decisions that make group travel feel effortless for everyone."],
-];
-
 const faqs = [
   ["What is included in a TBIL holiday package?", "Each package clearly lists what is included — typically accommodation, breakfast, transfers and the activities named. Flights and visa support are included only where the package says so."],
   ["Can you help with visas?", "Yes. Share your destination and travel dates in the enquiry form and the TBIL team will explain the documents and timeline for your trip."],
   ["Can I pay for my trip in instalments?", "Flexible payment guidance is available for eligible trips. Ask the team for a plan based on your destination, dates and traveller details."],
   ["I have not chosen a destination yet. Can I still enquire?", "Absolutely. Select Other, tell us the kind of trip you want in the notes, and TBIL will help you narrow down the options."],
 ];
-
-const whatsappUpdatesUrl = "https://wa.me/2348132656354?text=Hello%20TBIL%2C%20I%27d%20like%20to%20receive%20your%20travel%20updates%20on%20WhatsApp.";
 
 export function Home() {
   return <div className={styles.page}>
@@ -60,11 +51,13 @@ export function Home() {
       </div>
     </section>
 
+    <CurrentDeals />
+
     <section className={styles.introduction}>
       <div className={styles.narrow}>
         <p className={styles.kicker}>A travel partner, not just a booking link</p>
         <h2>Every part of the journey, covered.</h2>
-        <p>TBIL brings flights, stays, visas and experiences into one considered plan — so your trip feels exciting long before it feels complicated.</p>
+        <p>From the first question to your return home, TBIL brings flights, stays, visas and experiences into one considered plan.</p>
       </div>
       <div className={styles.trustStrip}>
         <p><b>Clear planning</b><span>Know what comes next before you commit.</span></p>
@@ -74,9 +67,16 @@ export function Home() {
     </section>
 
     <section className={`${styles.services} concierge-services`} aria-labelledby="services-title">
-      <div className={styles.sectionHeading}>
-        <p className={styles.kicker}>What TBIL takes care of</p>
-        <h2 id="services-title">A smoother way to see more.</h2>
+      <div className={styles.servicesLead}>
+        <div>
+          <p className={styles.kicker}>The TBIL difference</p>
+          <h2 id="services-title">Travel should feel effortless.</h2>
+        </div>
+        <div className={styles.servicesMessage}>
+          <span>01 — Travel concierge</span>
+          <p>Tell us where you want to go. We bring the right flights, stays and experiences into one clear plan — then stay with you through the journey.</p>
+          <a href="#plan-your-trip">Start planning <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       <div className={styles.serviceGrid}>
         {services.map(([number, title, copy]) => <article key={title}>
@@ -87,41 +87,15 @@ export function Home() {
       </div>
     </section>
 
-    <section className={`${styles.packages} concierge-packages`} aria-labelledby="packages-title">
-      <div className={styles.sectionHeadingRow}>
-        <div>
-          <p className={styles.kicker}>A few places to begin</p>
-          <h2 id="packages-title">Journeys worth making time for.</h2>
-        </div>
-        <Link href="/holidays">See all holiday packages <span aria-hidden="true">↗</span></Link>
-      </div>
-      <div className={styles.packageGrid}>{packages.slice(0, 3).map((item) => <PackageCard key={item.slug} item={item} />)}</div>
-    </section>
-
     <section className={styles.spotlight}>
       <div className={styles.spotlightImage} role="img" aria-label="Singapore skyline beside Marina Bay at sunset" />
       <div className={styles.spotlightCopy}>
-        <p className={styles.kicker}>TBIL travel dispatch</p>
-        <h2>Singapore is calling this Easter.</h2>
-        <p>Six days of city lights, iconic sights, easy visa support and thoughtful travel planning — all arranged in one package.</p>
-        <Link href="/packages/singapore-easter-2027">Explore Singapore Easter 2027 <span aria-hidden="true">↗</span></Link>
+        <p className={styles.kicker}>Featured departure · March 2027</p>
+        <h2>Singapore is calling.</h2>
+        <p>Six days of city lights, iconic sights, easy visa support and a clear itinerary — arranged by one travel team.</p>
+        <div className={styles.spotlightMeta}><span>6 days · 5 nights</span><b>From ₦3,200,000</b></div>
+        <Link href="/packages/singapore-easter-2027">View the Singapore package <span aria-hidden="true">↗</span></Link>
       </div>
-    </section>
-
-    <section className={`${styles.guides} concierge-guides`} aria-labelledby="guides-title">
-      <div className={styles.sectionHeadingRow}>
-        <div>
-          <p className={styles.kicker}>TBIL field notes</p>
-          <h2 id="guides-title">Travel better before you take off.</h2>
-        </div>
-        <a href={whatsappUpdatesUrl}>Get travel updates on WhatsApp <span aria-hidden="true">↗</span></a>
-      </div>
-      <div className={styles.guideGrid}>{guides.map(([title, copy], index) => <article key={title}>
-        <span>0{index + 1}</span>
-        <h3>{title}</h3>
-        <p>{copy}</p>
-        <a href="#plan-your-trip">Talk it through with TBIL <span aria-hidden="true">↗</span></a>
-      </article>)}</div>
     </section>
 
     <section className={`${styles.faq} concierge-faq`} aria-labelledby="faq-title">

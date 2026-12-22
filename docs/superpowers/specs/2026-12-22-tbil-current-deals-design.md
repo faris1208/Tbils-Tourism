@@ -1,0 +1,3 @@
+# TBIL Current Deals — design
+
+Build `/deals` as a deep-navy, star-textured premium deals page with a centered editorial heading, lightweight category chips, and five responsive deal cards: Singapore Easter 2027, Kenya August Escape, Tanzania/Zanzibar July Getaway, Ethiopia Golden Season Tour, and Rwanda in June. Cards show dates, nights, inclusions, occupancy pricing, local SEO-named photography, and WhatsApp booking links to `2348132656354`. Use local Singapore, Kenya, Ethiopia, Rwanda, and tropical resort assets; preserve original user files when copying SEO-named assets. The card content is derived exactly from the user-provided package data; Tanzania uses the tropical resort image as a deliberate Paradise Beach visual substitute.
