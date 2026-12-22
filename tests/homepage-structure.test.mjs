@@ -4,6 +4,23 @@ import test from "node:test";
 
 const homePath = new URL("../src/components/marketplace/home.tsx", import.meta.url);
 const stylesheetPath = new URL("../src/components/marketplace/home.module.css", import.meta.url);
+const heroImagePaths = [
+  new URL("../public/herosection-image/tbil-maldives-luxury-resort-hero.jpg", import.meta.url),
+  new URL("../public/herosection-image/tbil-sydney-harbour-sunset-hero.jpg", import.meta.url),
+  new URL("../public/herosection-image/tbil-singapore-marina-bay-night-hero.jpg", import.meta.url),
+  new URL("../public/herosection-image/tbil-dubai-skyline-sunset-hero.jpg", import.meta.url),
+  new URL("../public/herosection-image/tbil-egypt-pyramids-desert-hero.jpg", import.meta.url),
+];
+
+test("publishes SEO-named local hero imagery instead of WhatsApp source filenames", async () => {
+  for (const imagePath of heroImagePaths) {
+    const image = await readFile(imagePath);
+    assert.ok(image.byteLength > 0, `${imagePath.pathname} should contain an image`);
+  }
+
+  const home = await readFile(homePath, "utf8");
+  assert.ok(!home.includes("WhatsApp Image"));
+});
 
 test("renders the TBIL travel-concierge homepage journey", async () => {
   const home = await readFile(homePath, "utf8");
