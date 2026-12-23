@@ -5,7 +5,6 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 const navigation = [
-  { label: "Holidays", href: "/holidays" },
   { label: "Qatar", href: "/qatar" },
   { label: "Singapore", href: "/packages/singapore-easter-2027" },
 ];
